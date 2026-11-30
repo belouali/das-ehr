@@ -1,13 +1,13 @@
 sample,pair,hospitals,spearman,p
-all,diabetes vs hypertension,109,0.740244,0.0001
-all,diabetes vs chf,102,0.681633,0.0001
-all,diabetes vs af,104,0.723018,0.0001
-all,hypertension vs chf,115,0.569916,0.0001
-all,hypertension vs af,116,0.638904,0.0001
-all,chf vs af,114,0.706193,0.0001
-with_medication,diabetes vs hypertension,98,0.572187,0.0001
-with_medication,diabetes vs chf,95,0.553557,0.0001
-with_medication,diabetes vs af,96,0.605008,0.0001
-with_medication,hypertension vs chf,108,0.387151,0.0001
-with_medication,hypertension vs af,108,0.467784,0.0001
-with_medication,chf vs af,107,0.577093,0.0001
+all,diabetes vs hypertension,148,0.746354,0.000100
+all,diabetes vs chf,145,0.723896,0.000100
+all,diabetes vs af,147,0.755069,0.000100
+all,hypertension vs chf,146,0.758746,0.000100
+all,hypertension vs af,148,0.773143,0.000100
+all,chf vs af,146,0.853913,0.000100
+with_medication,diabetes vs hypertension,125,0.531224,0.000100
+with_medication,diabetes vs chf,123,0.581096,0.000100
+with_medication,diabetes vs af,124,0.652341,0.000100
+with_medication,hypertension vs chf,124,0.519999,0.000100
+with_medication,hypertension vs af,125,0.554888,0.000100
+with_medication,chf vs af,124,0.686573,0.000100

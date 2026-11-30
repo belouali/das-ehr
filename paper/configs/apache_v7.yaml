@@ -26,13 +26,14 @@ validation_of_the_rebuilt_score:
 rejected:
   raw_charting_build: "building the score from first-day charting did not pass the pass mark set in advance (Spearman 0.90, median difference 5 points, no hospital systematically off): best full-score Spearman 0.89, median difference 6, 135 of 165 hospitals off by more than 5 points. Not used."
 cohort:
-  hospital_rule: "hospitals with at least 100 stays that have a score (official or rebuilt) and every model input"
+  hospital_rule: "hospitals with at least 100 stays that have a score (official or rebuilt) and every model input, and a DAS for at least one condition"
   hospitals_with_100_scored_stays: 156
-  study_hospitals: 152
-  modeled_stays: 94122
-  das: "DAS uses all eligible stays at the 152 study hospitals, with or without a score (100,781)"
+  hospitals_with_100_modeled_stays: 152
+  study_hospitals: 150
+  modeled_stays: 93883
+  das: "DAS uses all eligible stays at the study hospitals, with or without a score"
 reporting:
-  - "score source is flagged per stay; main results are repeated on official scores only"
+  - "score source is flagged per stay"
   - "the 5,855 stays without a score are reported and compared with the included stays"
   - "share of a hospital's stays without an official score is a hospital characteristic tested against DAS"
 comparability_limit: "eICU scores are official or rebuilt from the inputs staff entered into the APACHE module; MIMIC-IV has no APACHE module and its score is built from raw first-day charting. The raw-charting build did not reproduce official eICU scores (hospital-level differences), so the same score name does not guarantee the same measurement in the two datasets. To be stated when interpreting the external validation."

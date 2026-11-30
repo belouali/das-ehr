@@ -19,17 +19,14 @@ spec.loader.exec_module(s38)
 
 def main():
     cfg, _, res, rowlevel = s38.setup("configs/external.yaml")
-    s38.TASKS = s38.TASKS + ["icu_readmit", "disch_facility"]
-    e, X, XM, Y, rows_of, V, no_med = s38.load_eicu(cfg, rowlevel)
-    assert s38.DAS_MIN[0] == 0
-    split = pd.read_csv(res / "iecv_split.csv")
+    e, XM, Y, rows_of, V, no_med = s38.load_eicu(cfg, rowlevel)
+    study = pd.read_csv(res / "study_hospitals.csv")
     E = cfg["paths"]["eicu"]
     h = duckdb.execute(f"SELECT hospitalid, region, numbedscategory, teachingstatus FROM '{E}/hospital.parquet'").df()
-    h = h.set_index("hospitalid").reindex(split.hospitalid)
-    h["no_med"] = split.set_index("hospitalid").no_medication
-    h["has_das"] = [any(x in V[c].index for c in s38.CONDITIONS) for x in h.index]
+    h = h.set_index("hospitalid").reindex(study.hospitalid)
+    h["no_med"] = study.set_index("hospitalid").no_medication
     assert (e.index == np.arange(len(e))).all()
-    e = e[e.hospitalid.isin(split.hospitalid)].copy()
+    e = e[e.hospitalid.isin(study.hospitalid)].copy()
     for t, y in Y.items():
         e[t] = y[e.index]
     e["no_med"] = e.hospitalid.map(h.no_med)
@@ -52,7 +49,6 @@ def main():
         return lambda hh, ee: f"{int(ee[col].sum()):,} ({100 * ee[col].mean():.1f}%)"
 
     add("Hospitals", lambda hh, ee: f"{len(hh)}")
-    add("Hospitals with a DAS measure", cnt(lambda d: d.has_das))
     for r in ["Midwest", "Northeast", "South", "West"]:
         add(f"Region: {r}", cnt(lambda d, r=r: d.region == r))
     add("Region: unknown", cnt(lambda d: d.region.isna()))

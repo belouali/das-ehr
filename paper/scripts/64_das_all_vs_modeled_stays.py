@@ -19,8 +19,7 @@ CONDITIONS = ["diabetes", "hypertension", "chf", "af"]
 
 flags = pd.read_parquet(RL / "eicu_flags.parquet")
 m1 = pd.read_parquet(RL / "eicu_m1_features.parquet", columns=["patientunitstayid", "hospitalid"])
-size = m1.hospitalid.value_counts()
-study = sorted(size[size >= 100].index)
+study = sorted(pd.read_csv(RES / "study_hospitals.csv").hospitalid)
 flags = flags[flags.hospitalid.isin(study)]
 sub = flags[flags.patientunitstayid.isin(m1.patientunitstayid)]
 
@@ -40,7 +39,7 @@ def mean_das(fl, min_n):
 
 
 rows = []
-for min_n, label in [(100, "documentation analysis (at least 100 stays with evidence)"), (30, "training-site selection (at least 30)")]:
+for min_n, label in [(cfg["das"]["min_records_per_hospital"], "all analyses")]:
     A, B = mean_das(flags, min_n), mean_das(sub, min_n)
     iu = np.triu_indices(len(study), 1)
     a, b = A[iu], B[iu]; ok = ~np.isnan(a) & ~np.isnan(b)
@@ -59,4 +58,5 @@ for min_n, label in [(100, "documentation analysis (at least 100 stays with evid
 out = pd.DataFrame(rows)
 print(f"stays: all {len(flags)}, modeled {len(sub)}")
 print(out.T.to_string())
-out.to_csv(RES / "_explore" / "das_all_vs_modeled_stays.csv", index=False)
+(RES / "checks").mkdir(exist_ok=True)
+out.to_csv(RES / "checks" / "das_all_vs_modeled_stays.csv", index=False)

@@ -32,9 +32,9 @@ def main():
     ap.add_argument("--condition", default="diabetes")
     args = ap.parse_args()
     cfg, _, res, rowlevel = s38.setup("configs/external.yaml")
-    split = pd.read_csv(res / "iecv_split.csv")
+    study = pd.read_csv(res / "study_hospitals.csv")
     hs = args.hospitals
-    assert set(hs) <= set(split.hospitalid), "an example hospital is not in the 141-hospital cohort"
+    assert set(hs) <= set(study.hospitalid), "an example hospital is not a study hospital"
     flags = pd.read_parquet(rowlevel / "eicu_flags.parquet")
     srcs = ("D", "H", "M")
     codes = s02.lobe_codes(flags, args.condition, srcs)
@@ -47,7 +47,7 @@ def main():
     rows = []
     for h in hs:
         r = dict(hospitalid=h, region=hosp.region.get(h), beds=hosp.numbedscategory.get(h),
-                 teaching=bool(hosp.teachingstatus.get(h)), no_medication=bool(split.set_index("hospitalid").no_medication[h]),
+                 teaching=bool(hosp.teachingstatus.get(h)), no_medication=bool(study.set_index("hospitalid").no_medication[h]),
                  stays_with_evidence=int(cnt.loc[h].sum()))
         r.update({f"lobe_{i}_{labels[i]}": int(cnt.loc[h, i]) for i in range(7)})
         rows.append(r)
@@ -57,7 +57,7 @@ def main():
     pairs = [dict(a=hs[i], b=hs[j], das=A[i, j]) for i in range(3) for j in range(i + 1, 3)]
     pd.DataFrame(pairs).to_csv(res / "paper_venn_das.csv", index=False, float_format="%.2f")
 
-    keep = [h for h in split.hospitalid if h in cnt.index and cnt.loc[h].sum() >= cfg["das"]["min_records_per_hospital"]]
+    keep = [h for h in study.hospitalid if h in cnt.index and cnt.loc[h].sum() >= cfg["das"]["min_records_per_hospital"]]
     allv = cnt.loc[keep].to_numpy(float)
     allA = s02.pairwise_angles(allv / allv.sum(1, keepdims=True))[np.triu_indices(len(keep), 1)]
     for p in pairs:

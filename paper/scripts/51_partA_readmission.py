@@ -20,17 +20,15 @@ TASK, POP = "icu_readmit", "all stays"
 
 
 def main():
-    p40.s38.TASKS = p40.s38.TASKS + ["icu_readmit", "disch_facility"]
     cfg, _, res, rowlevel = p40.s38.setup("configs/external.yaml")
     st = yaml.safe_load(open(Path("configs/screen_settings.yaml")))["S_das_variation"]
     nodes, perms = 9, 9999
     rng = np.random.default_rng([int(st["seed"]), 51])
-    split = pd.read_csv(res / "iecv_split.csv")
-    e, X, XM, Y, rows_of, V, no_med = p40.s38.load_eicu(cfg, rowlevel)
-    assert p40.s38.DAS_MIN[0] == 0, "DAS must use the 100-record minimum of the documentation analyses"
+    study = pd.read_csv(res / "study_hospitals.csv")
+    e, XM, Y, rows_of, V, no_med = p40.s38.load_eicu(cfg, rowlevel)
     elig = p40.s38.ELIG[TASK]
-    hosp_141 = np.sort(split.hospitalid.to_numpy())
-    hosp_all = hosp_141[[any(h in V[c].index for c in p40.CONDITIONS) for h in hosp_141]]
+    hosp_study = np.sort(study.hospitalid.to_numpy())
+    hosp_all = hosp_study[[any(h in V[c].index for c in p40.CONDITIONS) for h in hosp_study]]
     assert len(hosp_all) == int(pd.read_csv(res / "partA_hospitals.csv").with_das.iloc[0])
     ht_all = p40.hospital_table(cfg, e, hosp_all)
     mats_all = p40.pairwise(V, hosp_all)

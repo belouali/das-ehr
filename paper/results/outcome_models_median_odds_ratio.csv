@@ -1,53 +1,53 @@
 sample,population,task,model,hospitals,sd,sd_lo,sd_hi,mor,mor_lo,mor_hi,converged
-all,all stays,mortality,base,135,0.393826,0.337716,0.459259,1.45596,1.380081,1.549731,True
-all,all stays,mortality,+ das,135,0.373842,0.320016,0.436721,1.428468,1.356976,1.516769,True
-all,all stays,mortality,+ characteristics,135,0.338338,0.287594,0.398034,1.380901,1.315652,1.461817,True
-all,all stays,mortality,+ both,135,0.320999,0.272022,0.378795,1.35825,1.296253,1.435233,True
-all,all stays,A3_los_gt7d,base,135,0.438067,0.375857,0.510574,1.518718,1.431217,1.627476,True
-all,all stays,A3_los_gt7d,+ das,135,0.437519,0.37541,0.509904,1.517925,1.430607,1.626435,True
-all,all stays,A3_los_gt7d,+ characteristics,135,0.383898,0.327333,0.450239,1.442237,1.36648,1.536454,True
-all,all stays,A3_los_gt7d,+ both,135,0.382056,0.325472,0.448477,1.439705,1.364057,1.533874,True
-all,all stays,A6_hospital_los_gt14d,base,135,0.483757,0.417011,0.561187,1.586372,1.488519,1.707976,True
-all,all stays,A6_hospital_los_gt14d,+ das,135,0.478323,0.412238,0.555002,1.57817,1.481757,1.697929,True
-all,all stays,A6_hospital_los_gt14d,+ characteristics,135,0.372619,0.319502,0.434565,1.426803,1.356312,1.513653,True
-all,all stays,A6_hospital_los_gt14d,+ both,135,0.370602,0.317779,0.432206,1.424061,1.354084,1.510251,True
-all,all stays,A7_los_gt5d,base,135,0.387274,0.334438,0.448458,1.446889,1.375773,1.533845,True
-all,all stays,A7_los_gt5d,+ das,135,0.386009,0.333309,0.447041,1.445143,1.374293,1.531774,True
-all,all stays,A7_los_gt5d,+ characteristics,135,0.337872,0.29015,0.393443,1.380288,1.318864,1.455429,True
-all,all stays,A7_los_gt5d,+ both,135,0.336737,0.288996,0.392365,1.378794,1.317412,1.453932,True
-all,survivors,A3_los_gt7d,base,135,0.456514,0.390942,0.533085,1.545679,1.451961,1.6628,True
-all,survivors,A3_los_gt7d,+ das,135,0.456167,0.390653,0.532669,1.545167,1.45156,1.66214,True
-all,survivors,A3_los_gt7d,+ characteristics,135,0.404462,0.343749,0.475898,1.470807,1.388047,1.574524,True
-all,survivors,A3_los_gt7d,+ both,135,0.402103,0.341455,0.473524,1.467501,1.385013,1.570962,True
-all,survivors,A6_hospital_los_gt14d,base,135,0.497947,0.429498,0.577304,1.60799,1.506354,1.734437,True
-all,survivors,A6_hospital_los_gt14d,+ das,135,0.492404,0.42463,0.570995,1.59951,1.499376,1.72403,True
-all,survivors,A6_hospital_los_gt14d,+ characteristics,135,0.397056,0.340996,0.462333,1.460453,1.384407,1.554281,True
-all,survivors,A6_hospital_los_gt14d,+ both,135,0.395534,0.339693,0.460554,1.458334,1.382687,1.551646,True
-all,survivors,A7_los_gt5d,base,135,0.413735,0.357348,0.479018,1.483874,1.40617,1.579218,True
-all,survivors,A7_los_gt5d,+ das,135,0.411941,0.35573,0.477034,1.481337,1.404001,1.576232,True
-all,survivors,A7_los_gt5d,+ characteristics,135,0.362835,0.311322,0.42287,1.413549,1.34577,1.496862,True
-all,survivors,A7_los_gt5d,+ both,135,0.361539,0.310043,0.421589,1.411803,1.344129,1.495033,True
-with_medication,all stays,mortality,base,117,0.383703,0.324518,0.453683,1.441969,1.362816,1.541509,True
-with_medication,all stays,mortality,+ das,117,0.373254,0.315517,0.441556,1.427668,1.351165,1.523781,True
-with_medication,all stays,mortality,+ characteristics,117,0.329564,0.275579,0.394125,1.369392,1.300659,1.456376,True
-with_medication,all stays,mortality,+ both,117,0.316732,0.264135,0.379802,1.352732,1.286538,1.436613,True
-with_medication,all stays,A3_los_gt7d,base,117,0.415282,0.350528,0.491998,1.486065,1.397051,1.598892,True
-with_medication,all stays,A3_los_gt7d,+ das,117,0.414288,0.349639,0.49089,1.484657,1.395868,1.597202,True
-with_medication,all stays,A3_los_gt7d,+ characteristics,117,0.358908,0.300462,0.428723,1.408265,1.331901,1.505242,True
-with_medication,all stays,A3_los_gt7d,+ both,117,0.355847,0.297566,0.425543,1.404158,1.328226,1.500682,True
-with_medication,all stays,A6_hospital_los_gt14d,base,117,0.483237,0.41153,0.567439,1.585585,1.480756,1.718193,True
-with_medication,all stays,A6_hospital_los_gt14d,+ das,117,0.480458,0.409104,0.564258,1.581388,1.477334,1.712987,True
-with_medication,all stays,A6_hospital_los_gt14d,+ characteristics,117,0.36019,0.303763,0.427098,1.409987,1.336101,1.50291,True
-with_medication,all stays,A6_hospital_los_gt14d,+ both,117,0.359418,0.303146,0.426136,1.408949,1.335315,1.501532,True
-with_medication,all stays,A7_los_gt5d,base,117,0.372887,0.31717,0.438391,1.427168,1.353298,1.519188,True
-with_medication,all stays,A7_los_gt5d,+ das,117,0.371588,0.315975,0.436988,1.4254,1.351756,1.517156,True
-with_medication,all stays,A7_los_gt5d,+ characteristics,117,0.323143,0.27301,0.382482,1.36103,1.297475,1.44029,True
-with_medication,all stays,A7_los_gt5d,+ both,117,0.322144,0.272023,0.3815,1.359734,1.296255,1.438941,True
-all,all stays,icu_readmit,base,135,0.303517,0.251279,0.366615,1.335787,1.270857,1.418655,True
-all,all stays,icu_readmit,+ das,135,0.288102,0.237014,0.350202,1.316289,1.253681,1.396617,True
-all,all stays,icu_readmit,+ characteristics,135,0.227402,0.182879,0.282764,1.242239,1.190586,1.309604,True
-all,all stays,icu_readmit,+ both,135,0.222585,0.178217,0.277999,1.236545,1.185304,1.303666,True
-with_medication,all stays,icu_readmit,base,117,0.315495,0.25831,0.38534,1.351137,1.279409,1.444221,True
-with_medication,all stays,icu_readmit,+ das,117,0.298382,0.242487,0.367162,1.32926,1.260243,1.419395,True
-with_medication,all stays,icu_readmit,+ characteristics,117,0.237069,0.188437,0.298251,1.253747,1.196915,1.329095,True
-with_medication,all stays,icu_readmit,+ both,117,0.23034,0.182322,0.291004,1.245725,1.189954,1.319938,True
+all,all stays,mortality,base,150,0.386626,0.332929,0.448985,1.445995,1.373794,1.534617,True
+all,all stays,mortality,+ das,150,0.371290,0.319116,0.431995,1.424996,1.355812,1.509947,True
+all,all stays,mortality,+ characteristics,150,0.336068,0.286988,0.393542,1.377914,1.314892,1.455565,True
+all,all stays,mortality,+ both,150,0.317684,0.270343,0.373314,1.353961,1.294179,1.427749,True
+all,all stays,A3_los_gt7d,base,150,0.432203,0.372578,0.501370,1.510246,1.426747,1.613250,True
+all,all stays,A3_los_gt7d,+ das,150,0.431105,0.371607,0.500129,1.508665,1.425426,1.611340,True
+all,all stays,A3_los_gt7d,+ characteristics,150,0.381716,0.327135,0.445402,1.439238,1.366223,1.529381,True
+all,all stays,A3_los_gt7d,+ both,150,0.379169,0.324745,0.442714,1.435746,1.363111,1.525465,True
+all,all stays,A6_hospital_los_gt14d,base,150,0.527422,0.455592,0.610577,1.653842,1.544320,1.790368,True
+all,all stays,A6_hospital_los_gt14d,+ das,150,0.525866,0.454120,0.608946,1.651389,1.542153,1.787586,True
+all,all stays,A6_hospital_los_gt14d,+ characteristics,150,0.395157,0.339331,0.460166,1.457809,1.382210,1.551072,True
+all,all stays,A6_hospital_los_gt14d,+ both,150,0.393637,0.337979,0.458461,1.455698,1.380429,1.548552,True
+all,all stays,A7_los_gt5d,base,150,0.386487,0.335231,0.445580,1.445803,1.376814,1.529641,True
+all,all stays,A7_los_gt5d,+ das,150,0.385487,0.334356,0.444437,1.444425,1.375666,1.527974,True
+all,all stays,A7_los_gt5d,+ characteristics,150,0.340084,0.293490,0.394075,1.383203,1.323072,1.456306,True
+all,all stays,A7_los_gt5d,+ both,150,0.338898,0.292357,0.392848,1.381640,1.321643,1.454603,True
+all,survivors,A3_los_gt7d,base,150,0.451902,0.388769,0.525288,1.538893,1.448953,1.650479,True
+all,survivors,A3_los_gt7d,+ das,150,0.451155,0.388119,0.524428,1.537797,1.448056,1.649126,True
+all,survivors,A3_los_gt7d,+ characteristics,150,0.405178,0.346120,0.474314,1.471812,1.391190,1.572146,True
+all,survivors,A3_los_gt7d,+ both,150,0.403459,0.344485,0.472528,1.469400,1.389022,1.569471,True
+all,survivors,A6_hospital_los_gt14d,base,150,0.539785,0.466606,0.624442,1.673461,1.560629,1.814205,True
+all,survivors,A6_hospital_los_gt14d,+ das,150,0.537603,0.464570,0.622117,1.669981,1.557601,1.810186,True
+all,survivors,A6_hospital_los_gt14d,+ characteristics,150,0.419164,0.360688,0.487121,1.491579,1.410657,1.591470,True
+all,survivors,A6_hospital_los_gt14d,+ both,150,0.417747,0.359409,0.485553,1.489564,1.408937,1.589092,True
+all,survivors,A7_los_gt5d,base,150,0.413082,0.358332,0.476197,1.482950,1.407491,1.574973,True
+all,survivors,A7_los_gt5d,+ das,150,0.411628,0.357080,0.474508,1.480895,1.405811,1.572438,True
+all,survivors,A7_los_gt5d,+ characteristics,150,0.366047,0.315629,0.424519,1.417886,1.351310,1.499217,True
+all,survivors,A7_los_gt5d,+ both,150,0.365570,0.315143,0.424065,1.417241,1.350684,1.498568,True
+with_medication,all stays,mortality,base,127,0.378012,0.320640,0.445649,1.434162,1.357784,1.529742,True
+with_medication,all stays,mortality,+ das,127,0.367664,0.311699,0.433677,1.420075,1.346254,1.512371,True
+with_medication,all stays,mortality,+ characteristics,127,0.327149,0.274462,0.389951,1.366241,1.299274,1.450588,True
+with_medication,all stays,mortality,+ both,127,0.310729,0.259831,0.371597,1.345008,1.281267,1.425413,True
+with_medication,all stays,A3_los_gt7d,base,127,0.415329,0.351843,0.490270,1.486132,1.398805,1.596258,True
+with_medication,all stays,A3_los_gt7d,+ das,127,0.413843,0.350538,0.488580,1.484027,1.397065,1.593686,True
+with_medication,all stays,A3_los_gt7d,+ characteristics,127,0.358066,0.300852,0.426159,1.407133,1.332396,1.501565,True
+with_medication,all stays,A3_los_gt7d,+ both,127,0.353356,0.296545,0.421051,1.400826,1.326934,1.494266,True
+with_medication,all stays,A6_hospital_los_gt14d,base,127,0.531805,0.452934,0.624410,1.660771,1.540409,1.814149,True
+with_medication,all stays,A6_hospital_los_gt14d,+ das,127,0.530015,0.451352,0.622389,1.657938,1.538085,1.810656,True
+with_medication,all stays,A6_hospital_los_gt14d,+ characteristics,127,0.388182,0.327531,0.460063,1.448142,1.366739,1.550920,True
+with_medication,all stays,A6_hospital_los_gt14d,+ both,127,0.386269,0.325901,0.457821,1.445503,1.364615,1.547606,True
+with_medication,all stays,A7_los_gt5d,base,127,0.379397,0.323783,0.444563,1.436058,1.361861,1.528158,True
+with_medication,all stays,A7_los_gt5d,+ das,127,0.378215,0.322710,0.443267,1.434440,1.360468,1.526270,True
+with_medication,all stays,A7_los_gt5d,+ characteristics,127,0.327029,0.277283,0.385699,1.366084,1.302775,1.444717,True
+with_medication,all stays,A7_los_gt5d,+ both,127,0.325263,0.275647,0.383808,1.363785,1.300744,1.442114,True
+all,all stays,icu_readmit,base,150,0.311621,0.258606,0.375504,1.346153,1.279771,1.430736,True
+all,all stays,icu_readmit,+ das,150,0.297048,0.245010,0.360139,1.327570,1.263280,1.409919,True
+all,all stays,icu_readmit,+ characteristics,150,0.229814,0.185197,0.285180,1.245101,1.193222,1.312626,True
+all,all stays,icu_readmit,+ both,150,0.226864,0.182313,0.282302,1.241602,1.189944,1.309027,True
+with_medication,all stays,icu_readmit,base,127,0.327271,0.268280,0.399234,1.366400,1.291635,1.463490,True
+with_medication,all stays,icu_readmit,+ das,127,0.310713,0.252997,0.381597,1.344989,1.272942,1.439075,True
+with_medication,all stays,icu_readmit,+ characteristics,127,0.243167,0.193559,0.305489,1.261062,1.202778,1.338302,True
+with_medication,all stays,icu_readmit,+ both,127,0.238678,0.189543,0.300550,1.255673,1.198179,1.332012,True

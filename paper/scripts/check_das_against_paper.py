@@ -4,7 +4,7 @@
 Usage: python paper/scripts/check_das_against_paper.py <eicu_flags.parquet> <study_hospitals.csv>
 The flags file has one row per eligible stay with hospitalid and <condition>_D/_H/_M booleans (built from eICU under
 a PhysioNet credentialed-access agreement; not distributed here). study_hospitals.csv lists the study hospitals
-(column hospitalid). Prints the median and IQR of pairwise DAS per measure, to compare with Supplementary Table S1.
+(column hospitalid; written by 38_iecv.py hospitals). Prints the median and IQR of pairwise DAS per measure, to compare with Supplementary Table S1.
 """
 import sys
 import numpy as np
@@ -15,7 +15,7 @@ CONDITIONS = ["diabetes", "hypertension", "chf", "af"]
 flags = pd.read_parquet(sys.argv[1]).rename(columns={"hospitalid": "hospital_id"})
 study = set(pd.read_csv(sys.argv[2]).hospitalid)
 flags = flags[flags.hospital_id.isin(study)]
-v = das.documentation_vectors(flags, CONDITIONS, min_stays=100)
+v = das.documentation_vectors(flags, CONDITIONS, min_stays=30)
 hosp = sorted(set().union(*[x.index for x in v.values()]))
 iu = np.triu_indices(len(hosp), 1)
 for name, m in [*((c, das.das_matrix(v[c])) for c in CONDITIONS), ("mean", das.mean_das_matrix(v, hosp))]:

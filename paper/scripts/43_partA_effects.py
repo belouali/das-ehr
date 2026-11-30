@@ -41,10 +41,10 @@ def main(quick=False):
     st = yaml.safe_load(open(Path("configs/screen_settings.yaml")))["S_das_variation"]
     assert st["status"] == "locked"
     nodes = 9
-    split = pd.read_csv(res / "iecv_split.csv")
-    e, X, XM, Y, rows_of, V, no_med = p40.s38.load_eicu(cfg, rowlevel)
-    hosp_141 = np.sort(split.hospitalid.to_numpy())
-    hosp_all = hosp_141[[any(h in V[c].index for c in p40.CONDITIONS) for h in hosp_141]]
+    study = pd.read_csv(res / "study_hospitals.csv")
+    e, XM, Y, rows_of, V, no_med = p40.s38.load_eicu(cfg, rowlevel)
+    hosp_study = np.sort(study.hospitalid.to_numpy())
+    hosp_all = hosp_study[[any(h in V[c].index for c in p40.CONDITIONS) for h in hosp_study]]
     ht_all = p40.hospital_table(cfg, e, hosp_all)
     mats_all = p40.pairwise(V, hosp_all)
     stored = pd.read_csv(res / "partA_outcome_models.csv")

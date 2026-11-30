@@ -31,12 +31,12 @@ def halves(x, rng):
 
 
 cfg, _, res, rowlevel = s38.setup("configs/external.yaml")
-split = pd.read_csv(res / "iecv_split.csv")
-e, X, XM, Y, rows_of, V, no_med = s38.load_eicu(cfg, rowlevel)
+study = pd.read_csv(res / "study_hospitals.csv")
+e, XM, Y, rows_of, V, no_med = s38.load_eicu(cfg, rowlevel)
 flags = pd.read_parquet(rowlevel / "eicu_flags.parquet")
 C = s40.CONDITIONS
-hosp_141 = np.sort(split.hospitalid.to_numpy())
-hosp = hosp_141[np.array([any(h in V[c].index for c in C) for h in hosp_141])]
+hosp_study = np.sort(study.hospitalid.to_numpy())
+hosp = hosp_study[np.array([any(h in V[c].index for c in C) for h in hosp_study])]
 fl = flags[flags.hospitalid.isin(hosp)]
 cnt = {}
 for c in C:
@@ -73,6 +73,6 @@ for sample, sub in [("all", d), ("with_medication", d[~d.nomed])]:
         v = sub[m].dropna()
         out.append(dict(sample=sample, measure=m, pairs=len(v), chance_share_beyond_noise=float(v.astype(bool).mean())))
 o = pd.DataFrame(out)
-(res / "_explore").mkdir(exist_ok=True)
-o.to_csv(res / "_explore" / "chance_beyond_noise.csv", index=False, float_format="%.6f")
+(res / "checks").mkdir(exist_ok=True)
+o.to_csv(res / "checks" / "chance_beyond_noise.csv", index=False, float_format="%.6f")
 print(o.round(4).to_string(index=False))

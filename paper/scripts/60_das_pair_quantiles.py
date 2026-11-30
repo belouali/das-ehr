@@ -16,11 +16,11 @@ spec.loader.exec_module(s40)
 s38 = s40.s38
 
 cfg, _, res, rowlevel = s38.setup("configs/external.yaml")
-split = pd.read_csv(res / "iecv_split.csv")
-e, X, XM, Y, rows_of, V, no_med = s38.load_eicu(cfg, rowlevel)
-hosp_141 = np.sort(split.hospitalid.to_numpy())
-has_das = np.array([any(h in V[c].index for c in s40.CONDITIONS) for h in hosp_141])
-hosp_all = hosp_141[has_das]
+study = pd.read_csv(res / "study_hospitals.csv")
+e, XM, Y, rows_of, V, no_med = s38.load_eicu(cfg, rowlevel)
+hosp_study = np.sort(study.hospitalid.to_numpy())
+has_das = np.array([any(h in V[c].index for c in s40.CONDITIONS) for h in hosp_study])
+hosp_all = hosp_study[has_das]
 mats_all = s40.pairwise(V, hosp_all)
 old = pd.read_csv(res / "partA_spread.csv").set_index(["sample", "measure"])
 rows = []

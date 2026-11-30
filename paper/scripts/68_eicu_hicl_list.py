@@ -71,9 +71,9 @@ for c in CONDITIONS:
         review.append(dict(condition=c, hicl=int(h), status=status, named_rows=named, share_matching_rule=round(share, 3),
                            nameless_rows_in_cohort=int(nl.get(h, 0)), names=top))
     missing = set(INCLUDE[c]) - set(final[c]); assert v7.VARIANT or not missing, (c, missing)
-rev = pd.DataFrame(review); rev.to_csv(RES / "_explore" / f"eicu_hicl_review{v7.variant_suffix()}.csv", index=False)
+rev = pd.DataFrame(review); (RES / "checks").mkdir(parents=True, exist_ok=True); rev.to_csv(RES / "checks" / f"eicu_hicl_review{v7.variant_suffix()}.csv", index=False)
 doc = {"description": "eICU drughiclseqno codes counted as medication evidence, whether or not the drug name is filled in (the paper's drug lists). Built by scripts/68_eicu_hicl_list.py; "
-                      "evidence in results/_explore/eicu_hicl_review.csv.",
+                      "evidence in results/checks/eicu_hicl_review.csv.",
        "hicl": {c: {k: final[c][k] for k in sorted(final[c])} for c in CONDITIONS},
        "excluded": {int(k): v for k, v in sorted(EXCLUDE.items())}}
 yaml.safe_dump(doc, open(HERE.parent / "configs" / f"eicu_hicl{v7.variant_suffix()}.yaml", "w"), sort_keys=False, width=120)

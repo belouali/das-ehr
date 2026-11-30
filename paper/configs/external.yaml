@@ -166,7 +166,7 @@ notes_history:
     chf: []
     af: []
 das:
-  min_records_per_hospital: 100
+  min_records_per_hospital: 30
   k:
   - 5
   - 10

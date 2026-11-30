@@ -6,4 +6,4 @@ First qualifying stay per patient,104251,208
 "APACHE IVa score, official or rebuilt",98396,208
 Every model input,96250,205
 Hospitals with at least 100 stays,94122,152
-With a DAS vector for at least one condition,91831,135
+With a DAS vector for at least one condition,93883,150

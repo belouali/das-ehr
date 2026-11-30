@@ -24,8 +24,7 @@ CONDITIONS = ["diabetes", "hypertension", "chf", "af"]
 rng = np.random.default_rng([cfg["das"]["seed"], 65])
 
 flags = pd.read_parquet(RL / "eicu_flags.parquet")
-split = pd.read_csv(RES / "iecv_split.csv")
-study = set(split.hospitalid)
+study = set(pd.read_csv(RES / "study_hospitals.csv").hospitalid)
 V = {}
 for c in CONDITIONS:
     cnt = s02.hospital_counts(flags, s02.lobe_codes(flags, c, ("D", "H", "M")), 7)
@@ -64,4 +63,5 @@ for meas in ["mean"] + CONDITIONS:
                          share_pairs_beyond_noise=round((d[k] > thr[k]).mean(), 3)))
 out = pd.DataFrame(rows)
 print(out.to_string(index=False))
-out.to_csv(RES / "_explore" / "das_with_dropped_hospitals.csv", index=False)
+(RES / "checks").mkdir(exist_ok=True)
+out.to_csv(RES / "checks" / "das_with_dropped_hospitals.csv", index=False)

@@ -72,10 +72,10 @@ train_on = das.nearest(ranking, k=10)                  # candidate training hosp
 
 ## The paper
 
-`paper/` holds the scripts, configuration and pooled results of the study that introduced DAS, across 152 eICU
-hospitals with MIMIC-IV as an external test. `paper/README.md` gives the order of the steps and maps each script to the
-paper's tables and figures. The data are available to credentialed users at https://physionet.org and are not in this
-repository.
+`paper/` holds the scripts, configuration and pooled results of the study that introduced DAS, across 150 eICU
+hospitals with external validation in MIMIC-IV. `paper/README.md` gives the order of the steps and maps each script to
+the paper's tables and figures. The data are available to credentialed users at https://physionet.org and are not in
+this repository.
 
 ## Citation
 

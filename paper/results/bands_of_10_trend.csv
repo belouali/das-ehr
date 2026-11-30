@@ -1,0 +1,13 @@
+outcome,sample,slope_per_100_ranks,lo,hi,k
+average,all,-0.011320,-0.013472,-0.009168,145
+mortality,all,-0.003134,-0.004439,-0.001830,134
+A7_los_gt5d,all,-0.009283,-0.011903,-0.006663,144
+A3_los_gt7d,all,-0.011184,-0.014363,-0.008004,129
+A6_hospital_los_gt14d,all,-0.007642,-0.010036,-0.005248,131
+icu_readmit,all,-0.016038,-0.021648,-0.010428,103
+average,with_medication,-0.013927,-0.016645,-0.011210,122
+mortality,with_medication,-0.006098,-0.008315,-0.003882,113
+A7_los_gt5d,with_medication,-0.011597,-0.014746,-0.008449,121
+A3_los_gt7d,with_medication,-0.014473,-0.019161,-0.009785,110
+A6_hospital_los_gt14d,with_medication,-0.009128,-0.011800,-0.006455,111
+icu_readmit,with_medication,-0.023219,-0.032643,-0.013795,88

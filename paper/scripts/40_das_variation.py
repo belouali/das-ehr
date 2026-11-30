@@ -27,7 +27,7 @@ def _load(name, file):
 
 s02 = _load("s02", "02_das_external.py")
 s38 = _load("s38", "38_iecv.py")
-CONDITIONS, TASKS = s38.CONDITIONS, s38.TASKS
+CONDITIONS, TASKS = s38.CONDITIONS, s38.TASKS_24H
 STAY_TASKS = [t for t in TASKS if t != "mortality"]
 CATS = ["region", "bed_size", "teaching"]
 MIX = ["mean_apache", "share_ed", "share_transfer_in"]
@@ -378,24 +378,24 @@ def main():
     seed = int(st["seed"])
     rng = np.random.default_rng([seed, 40])
 
-    split = pd.read_csv(res / "iecv_split.csv")
-    e, X, XM, Y, rows_of, V, no_med = s38.load_eicu(cfg, rowlevel)
+    study = pd.read_csv(res / "study_hospitals.csv")
+    e, XM, Y, rows_of, V, no_med = s38.load_eicu(cfg, rowlevel)
     flags = pd.read_parquet(rowlevel / "eicu_flags.parquet")
-    hosp_141 = np.sort(split.hospitalid.to_numpy())
-    assert set(no_med & set(hosp_141)) == set(split[split.no_medication].hospitalid)
+    hosp_study = np.sort(study.hospitalid.to_numpy())
+    assert set(no_med & set(hosp_study)) == set(study[study.no_medication].hospitalid)
 
-    has_das = np.array([any(h in V[c].index for c in CONDITIONS) for h in hosp_141])
-    hosp_all = hosp_141[has_das]
-    pd.DataFrame([dict(eligible=len(hosp_141), with_das=len(hosp_all), without_das=int((~has_das).sum()),
-                       without_das_stays=int(sum(len(rows_of[h]) for h in hosp_141[~has_das])),
-                       without_das_no_medication=int(sum(h in no_med for h in hosp_141[~has_das])),
+    has_das = np.array([any(h in V[c].index for c in CONDITIONS) for h in hosp_study])
+    hosp_all = hosp_study[has_das]
+    pd.DataFrame([dict(eligible=len(hosp_study), with_das=len(hosp_all), without_das=int((~has_das).sum()),
+                       without_das_stays=int(sum(len(rows_of[h]) for h in hosp_study[~has_das])),
+                       without_das_no_medication=int(sum(h in no_med for h in hosp_study[~has_das])),
                        **{f"with_{c}": int(sum(h in V[c].index for h in hosp_all)) for c in CONDITIONS})]) \
         .to_csv(outdir / "partA_hospitals.csv", index=False)
     ht_all = hospital_table(cfg, e, hosp_all)
     nf = noise_floor(flags, V, hosp_all, splits, rng)
     nf.to_csv(outdir / "partA_noise_floor_hospitals.csv", index=False, float_format="%.4f")
     mats_all = pairwise(V, hosp_all)
-    mimic = pd.read_csv(res / "iecv_mimic_relatedness.csv").set_index("hospitalid")
+    mimic = pd.read_csv(res / "mimic_relatedness.csv").set_index("hospitalid")
 
     spread, mant, perm, disp, a3, a3m, pos_rows, axes = [], [], [], [], [], [], [], []
     for sample in ["all", "with_medication"]:
