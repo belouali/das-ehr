@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "das-ehr"
-version = "1.0.0"
+version = "1.1.0"
 description = "Documentation angular separation (DAS): site-level EHR documentation variation from aggregate counts"
 readme = "README.md"
 license = { text = "MIT" }

@@ -40,11 +40,11 @@ def lobe_counts(stays: pd.DataFrame, condition: str, hospital: str = "hospital_i
 
 
 def documentation_vectors(stays: pd.DataFrame, conditions, hospital: str = "hospital_id",
-                          min_stays: int = 100) -> dict[str, pd.DataFrame]:
+                          min_stays: int = 30) -> dict[str, pd.DataFrame]:
     """Documentation vector (lobe shares summing to 1) per hospital, for each condition.
 
     A hospital gets a vector for a condition only if at least `min_stays` of its stays have evidence of it
-    (100 in the paper's documentation-variation analyses, 30 for training-site selection).
+    (30 in the paper).
     """
     out = {}
     for c in conditions:
@@ -54,7 +54,8 @@ def documentation_vectors(stays: pd.DataFrame, conditions, hospital: str = "hosp
     return out
 
 
-def vectors_from_counts(counts: pd.DataFrame, min_stays: int = 0) -> pd.DataFrame:
-    """Documentation vectors from a hospitals x 7 table of lobe counts (for sites that share counts only)."""
+def vectors_from_counts(counts: pd.DataFrame, min_stays: int = 30) -> pd.DataFrame:
+    """Documentation vectors from a hospitals x 7 table of lobe counts, in LOBES order (for sites that share
+    counts only). Hospitals with fewer than `min_stays` evidenced stays are left out."""
     counts = counts[counts.sum(axis=1) >= min_stays]
     return counts.div(counts.sum(axis=1), axis=0)

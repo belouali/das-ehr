@@ -47,7 +47,7 @@ is identified in each source (codes, terms, drug lists) is up to you.
 ```python
 import das
 
-vectors = das.documentation_vectors(stays, ["diabetes", "hypertension"], min_stays=100)
+vectors = das.documentation_vectors(stays, ["diabetes", "hypertension"], min_stays=30)
 D = das.mean_das_matrix(vectors)                       # mean DAS between every pair of hospitals
 
 noise = das.split_half_noise(stays, ["diabetes", "hypertension"], vectors)
@@ -62,6 +62,7 @@ train_on = das.nearest(ranking, k=10)                  # candidate training hosp
 |---|---|
 | `lobe_counts(stays, condition)` | hospitals × 7 lobe counts |
 | `documentation_vectors(stays, conditions, min_stays)` | documentation vector per hospital, for each condition |
+| `vectors_from_counts(counts, min_stays)` | documentation vectors from a hospitals × 7 table of lobe counts, for sites that share counts only |
 | `das(a, b)` | DAS between two vectors, in degrees |
 | `das_matrix(vectors)`, `mean_das_matrix(vectors)` | pairwise DAS for one condition, or mean DAS |
 | `split_half_noise(...)`, `beyond_noise(D, noise)` | within-hospital noise floor, and pairs that exceed it |

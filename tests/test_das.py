@@ -43,3 +43,11 @@ def test_noise_and_beyond():
     nf = das.split_half_noise(stays, ["dm"], v, splits=50, seed=0)
     b = das.beyond_noise(das.mean_das_matrix(v), nf)
     assert not b.loc["A", "B"] and b.loc["A", "C"]
+
+
+def test_vectors_from_counts_matches_stay_level():
+    stays = _toy()
+    v = das.documentation_vectors(stays, ["dm"])
+    counts = das.lobe_counts(stays, "dm")
+    assert np.allclose(das.vectors_from_counts(counts).to_numpy(), v["dm"].to_numpy())
+    assert das.vectors_from_counts(counts.iloc[:, :] * 0 + 1).empty   # 7 stays per hospital: below the minimum of 30
